@@ -1,0 +1,21 @@
+services:
+  octane:
+    image: ghcr.io/yoyostudio209/filament_php:latest
+    container_name: octane-server
+    networks:
+      - uustudio-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - ./conf/octane-supervisord.ini:/etc/supervisor.d/octane-supervisord.ini
+      - ./conf/php-uustudio.ini:/usr/local/etc/php/conf.d/php-uustudio.ini
+      - /var/www/html:/var/www/html
+
+networks:
+  uustudio-network:
+    driver: bridge
