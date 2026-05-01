@@ -18,4 +18,5 @@ services:
 
 networks:
   uustudio-network:
+    name: uustudio-network
     driver: bridge
